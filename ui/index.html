@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OrderDesk Console</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">OD</div>
+        <div>
+          <h1>OrderDesk Console</h1>
+          <p>Electronics order agent</p>
+        </div>
+      </div>
+      <div class="controls">
+        <label>
+          <span>Provider</span>
+          <select id="provider">
+            <option value="google">google</option>
+            <option value="ollama">ollama</option>
+          </select>
+        </label>
+        <label>
+          <span>Today</span>
+          <input id="today" type="date" value="2026-06-01" />
+        </label>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="panel compose-panel">
+        <div class="panel-title">
+          <h2>Yêu cầu</h2>
+          <button class="icon-button" id="clear" type="button" aria-label="Clear">x</button>
+        </div>
+        <form id="order-form">
+          <textarea id="query" spellcheck="false"></textarea>
+          <div class="action-row">
+            <button class="primary-button" id="run" type="submit">
+              <span aria-hidden="true">></span>
+              <span>Chạy agent</span>
+            </button>
+            <div class="status-text" id="status">Sẵn sàng</div>
+          </div>
+        </form>
+        <div class="examples" id="examples"></div>
+      </section>
+
+      <section class="panel result-panel">
+        <div class="panel-title">
+          <h2>Kết quả</h2>
+          <span class="pill neutral" id="save-pill">Chưa chạy</span>
+        </div>
+        <div class="answer-box" id="answer">Kết quả sẽ xuất hiện ở đây.</div>
+        <div class="summary-grid" id="summary"></div>
+        <div class="split">
+          <div>
+            <h3>Tool trace</h3>
+            <div class="trace" id="trace"></div>
+          </div>
+          <div>
+            <h3>Saved JSON</h3>
+            <pre class="json-view" id="json-view">{}</pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel catalog-panel">
+        <div class="panel-title">
+          <h2>Catalog</h2>
+          <input id="catalog-search" type="search" placeholder="Search" />
+        </div>
+        <div class="catalog-table-wrap">
+          <table class="catalog-table">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Category</th>
+                <th>Stock</th>
+                <th>Price</th>
+              </tr>
+            </thead>
+            <tbody id="catalog-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
